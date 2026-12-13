@@ -13,7 +13,7 @@ export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
       { title: "Your Authority Profile — M2" },
-      { name: "description", content: "Claim and customize your verified digital authority profile on M2." },
+      { name: "description", content: "Edit your M2 business profile and inspect its completeness estimate." },
       { property: "og:title", content: "Your Authority Profile — M2" },
       { property: "og:description", content: "Edit your business profile and see the fields behind your score estimate." },
       { property: "og:type", content: "website" },
@@ -118,7 +118,7 @@ function ProfilePage() {
         <div className="max-w-2xl">
           <h1 className="font-serif text-4xl font-bold md:text-5xl">Your Authority Profile</h1>
           <p className="mt-3 text-base leading-relaxed text-ink-muted">
-            A verified profile is the fastest way to climb the rankings. Fill in every field to raise your authority score.
+            Add your business details and bilingual bio. The score estimate reflects filled profile fields, not independent verification or search performance.
           </p>
         </div>
         {myOrgs.length > 0 && (

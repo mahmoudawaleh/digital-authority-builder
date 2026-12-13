@@ -13,12 +13,12 @@ export const Route = createFileRoute("/p/$slug")({
   head: ({ loaderData }) => {
     const o = loaderData?.organization;
     if (!o) return { meta: [{ title: "Profile not found" }] };
-    const desc = (o.bio_en || o.bio_so || `${o.name} — verified digital authority profile on M2.`).slice(0, 160);
+    const desc = (o.bio_en || o.bio_so || `${o.name} — stored business profile on M2.`).slice(0, 160);
     return {
       meta: [
         { title: `${o.name} — M2 Authority Profile` },
         { name: "description", content: desc },
-        { property: "og:title", content: `${o.name} — Verified on M2` },
+        { property: "og:title", content: `${o.name} — M2 Business Profile` },
         { property: "og:description", content: desc },
         { property: "og:type", content: "profile" },
         ...(o.logo_url?.startsWith("https://") ? [{ property: "og:image", content: o.logo_url }, { name: "twitter:image", content: o.logo_url }] : []),
@@ -53,9 +53,9 @@ export const Route = createFileRoute("/p/$slug")({
 
 const STATUS_LABEL: Record<OrgRow["verification_status"], { label: string; cls: string }> = {
   none: { label: "Unverified", cls: "bg-surface text-ink-muted" },
-  pending: { label: "Pending Review", cls: "bg-gold-pale text-[oklch(0.45_0.1_80)]" },
-  verified: { label: "✓ Verified", cls: "bg-primary-pale text-primary" },
-  official: { label: "★ Official", cls: "bg-gold text-white" },
+  pending: { label: "Pending claim", cls: "bg-gold-pale text-ink-mid" },
+  verified: { label: "Stored claim: verified", cls: "bg-primary-pale text-primary" },
+  official: { label: "Stored claim: official", cls: "bg-gold text-primary-foreground" },
 };
 
 function PublicProfile() {
@@ -133,6 +133,8 @@ function PublicProfile() {
           </div>
         </div>
       </div>
+
+      <p className="mt-5 text-sm text-muted-foreground">This profile contains stored claims. Seeded contact details, scores and verification labels have no independent supporting review; confirm contact information before using it.</p>
 
       <details className="mt-6 border-y border-border py-4" open>
         <summary className="cursor-pointer font-serif text-xl font-semibold">Authority score · Sources & evidence</summary>

@@ -9,14 +9,14 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Simple pricing for businesses of every size. Start free, upgrade for premium ranking, AI Studio access, and competitor intelligence.",
+          "Current M2 access and proposed commercial plans. Paid subscriptions and trials are not available.",
       },
-      { property: "og:title", content: "Simple, Honest Pricing — M2" },
+      { property: "og:title", content: "Access & Proposed Plans — M2" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
-        content: "Free profile forever. Upgrade for premium authority tools.",
+        content: "View current profile access. Commercial plans are proposed, not purchasable.",
       },
     ],
   }),
@@ -28,12 +28,12 @@ const PLANS = [
     plan: "Starter",
     price: "0",
     period: "/forever",
-    desc: "Perfect for getting verified and tracking your basic authority score.",
+    desc: "Create a business profile and inspect recorded score evidence.",
     features: [
-      "Free verified business profile",
-      "Monthly authority score",
-      "Basic dashboard analytics",
-      "Public ranking inclusion",
+      "Business profile editor",
+      "Profile completeness estimate",
+      "Stored profile and project totals",
+      "Stored score comparisons",
     ],
     cta: "Start Free",
     featured: false,
@@ -51,7 +51,7 @@ const PLANS = [
       "Backlink generation engine",
       "Priority directory listings",
     ],
-    cta: "Start 14-Day Trial",
+    cta: "Trial not available",
     featured: true,
   },
   {
@@ -67,7 +67,7 @@ const PLANS = [
       "API access",
       "Custom integrations",
     ],
-    cta: "Talk to Sales",
+    cta: "Plan not available",
     featured: false,
   },
 ];
@@ -78,10 +78,10 @@ function PricingPage() {
       <div className="mx-auto mb-12 max-w-2xl text-center">
         <SectionLabel className="justify-center">Pricing</SectionLabel>
         <h1 className="mt-3 font-serif text-5xl font-bold leading-tight">
-          Simple pricing. <em className="text-primary">Real authority.</em>
+          M2 access. <em className="text-primary">Proposed plans.</em>
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-muted">
-          Start free forever. Upgrade only when you're ready to dominate the rankings.
+          Profile creation is currently available. Growth and Authority prices and benefits are proposals; subscriptions, trials and their advertised entitlements are not implemented.
         </p>
       </div>
 
@@ -97,7 +97,7 @@ function PricingPage() {
           >
             {p.featured && (
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gold px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                Most Popular
+                Proposed
               </div>
             )}
 
@@ -106,7 +106,7 @@ function PricingPage() {
                 p.featured ? "text-gold-light" : "text-ink-muted"
               }`}
             >
-              {p.plan}
+              {p.plan}{p.plan !== "Starter" ? " · Proposed" : ""}
             </div>
 
             <div className={`mt-4 flex items-start font-serif font-bold leading-none ${p.featured ? "text-gold-light" : "text-ink"}`}>
@@ -140,7 +140,8 @@ function PricingPage() {
             </ul>
 
             <Button
-              asChild
+              asChild={p.plan === "Starter"}
+              disabled={p.plan !== "Starter"}
               size="lg"
               className={`w-full ${
                 p.featured
@@ -148,19 +149,19 @@ function PricingPage() {
                   : "bg-cream text-primary hover:bg-primary-pale"
               }`}
             >
-              <Link to="/profile">{p.cta}</Link>
+              {p.plan === "Starter" ? <Link to="/profile">{p.cta}</Link> : p.cta}
             </Button>
           </div>
         ))}
       </div>
 
       <div className="mt-16 rounded-3xl border border-border bg-card p-8 text-center md:p-10">
-        <div className="font-serif text-2xl font-semibold">Need something custom?</div>
+        <div className="font-serif text-2xl font-semibold">Commercial availability</div>
         <p className="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
-          We build custom authority programs for governments, NGOs, and enterprises across East Africa.
+          There is no paid checkout, trial activation or sales contact flow at present. Creating a profile does not activate a subscription.
         </p>
         <Button asChild variant="outline" className="mt-5">
-          <Link to="/profile">Contact our team</Link>
+          <Link to="/profile">Open profile editor</Link>
         </Button>
       </div>
     </div>

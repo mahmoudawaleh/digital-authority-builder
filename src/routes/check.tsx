@@ -1,174 +1,96 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScoreEvidenceButton } from "@/components/score-evidence";
+import { listOrganizations, type OrgRow } from "@/lib/orgs.functions";
+import { lookupOrganizations } from "@/lib/organization-lookup";
+import { evidenceDate } from "@/lib/score-evidence";
 
 export const Route = createFileRoute("/check")({
   head: () => ({
     meta: [
-      { title: "Free Score Checker — M2 Digital Authority" },
-      {
-        name: "description",
-        content:
-          "Enter any business name or website. Our AI engine analyzes it across 6 dimensions and gives you a complete authority score with actionable recommendations.",
-      },
-      { property: "og:title", content: "Free Authority Score Checker — M2" },
+      { title: "Stored Score Lookup — M2 Business Profiles" },
+      { name: "description", content: "Find a business's stored M2 score by name or website, with source fields and update dates. No external website audit is performed." },
+      { property: "og:title", content: "Stored Score Lookup — M2" },
+      { property: "og:description", content: "Look up recorded business scores and inspect their supporting evidence." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        property: "og:description",
-        content: "Get a complete digital authority score in seconds. No account needed.",
-      },
     ],
   }),
   component: CheckPage,
 });
 
-const DIMS = [
-  { icon: "🔍", name: "SEO", value: 78 },
-  { icon: "🛡️", name: "Trust", value: 84 },
-  { icon: "🤖", name: "AI Visibility", value: 62 },
-  { icon: "🔗", name: "Backlinks", value: 71 },
-  { icon: "📝", name: "Content", value: 69 },
-  { icon: "💬", name: "Engagement", value: 75 },
-];
-
-const INSIGHTS = [
-  {
-    sev: "high",
-    label: "Missing structured data",
-    text: "Your site lacks schema.org markup, making it invisible to AI search engines like ChatGPT and Perplexity. Estimated revenue impact: ~$1,200/mo.",
-  },
-  {
-    sev: "med",
-    label: "Slow Largest Contentful Paint (3.4s)",
-    text: "Page load is 38% slower than your category average. Mobile users are bouncing before content appears.",
-  },
-  {
-    sev: "low",
-    label: "Add 12 more authority backlinks",
-    text: "You're 12 backlinks below the median for top-ranked businesses in your category. We can auto-generate 8 from verified directories.",
-  },
-];
-
 function CheckPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState<null | { score: number }>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [results, setResults] = useState<OrgRow[] | null>(null);
+  const [retrievedAt, setRetrievedAt] = useState<string | null>(null);
+  const [searched, setSearched] = useState("");
+  const [limited, setLimited] = useState(false);
+  const requestId = useRef(0);
 
-  const analyze = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  const search = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const query = input.trim();
+    if (!query) return;
+    const current = ++requestId.current;
     setLoading(true);
+    setError(null);
     setResults(null);
-    setTimeout(() => {
-      setLoading(false);
-      setResults({ score: 73 });
-    }, 1200);
+    setSearched(query);
+    try {
+      const { organizations } = await listOrganizations({ data: { sort: "alpha", limit: 200 } });
+      if (current !== requestId.current) return;
+      setResults(lookupOrganizations(organizations, query));
+      setLimited(organizations.length === 200);
+      setRetrievedAt(new Date().toISOString());
+    } catch {
+      if (current === requestId.current) setError("Couldn’t retrieve business records. Please try again.");
+    } finally {
+      if (current === requestId.current) setLoading(false);
+    }
   };
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:px-10 md:py-20">
-      <div className="rounded-3xl border border-border bg-card p-8 shadow-soft md:p-10">
-        <h1 className="font-serif text-4xl font-bold text-ink md:text-5xl">Digital Score Checker</h1>
-        <p className="mt-3 text-base leading-relaxed text-ink-muted">
-          This checker is a demonstration, not a live website audit. It shows the same example score and recommendations for every entry. For stored scores with supporting evidence, visit the rankings.
-        </p>
-
-        <form onSubmit={analyze} className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <input
-            type="text"
-            placeholder="e.g. dahabshiil.com or Telesom"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            className="flex-1 rounded-xl border-2 border-surface bg-card px-4 py-3 text-base outline-none transition-colors focus:border-primary-mid focus:ring-2 focus:ring-primary/15"
-          />
-          <Button type="submit" size="lg" disabled={loading}>
-            {loading ? "Loading example…" : "Show example →"}
+      <h1 className="font-serif text-4xl font-bold text-foreground md:text-5xl">Stored Score Lookup</h1>
+      <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+        Find a recorded business score and its supporting fields. These scores are not independent measurements of SEO, traffic or AI visibility.
+      </p>
+      <form onSubmit={search} className="mt-8 space-y-2">
+        <label htmlFor="business-lookup" className="text-sm font-semibold">Business name or website</label>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <input id="business-lookup" type="text" required maxLength={200}
+            placeholder="Telesom or telesom.com" value={input}
+            onChange={(event) => setInput(event.target.value)}
+            className="min-w-0 flex-1 rounded-md border border-input bg-card px-4 py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+          <Button type="submit" size="lg" disabled={loading || !input.trim()}>
+            <Search className="h-4 w-4" /> {loading ? "Searching…" : "Look up score"}
           </Button>
-        </form>
-
-        <p className="mt-3 text-xs text-ink-muted">
-          Source: fixed demonstration data · No external analysis is performed
-        </p>
-      </div>
-
-      {(loading || results) && (
-        <div className="mt-8 animate-fade-in-up space-y-5">
-          <p className="border-y border-border py-4 text-sm text-ink-muted"><strong>Example only.</strong> Score 73 and all dimensions and recommendations are hardcoded, not measurements of {input}. Freshness: no measurement date. Evidence: no crawl, analytics, or audit documents. Revenue and performance figures below are illustrative, not factual findings. <Link to="/rankings" className="text-primary underline">View stored scores and evidence</Link>.</p>
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-3xl bg-gradient-brand p-9 text-center text-white">
-              <div className="font-serif text-7xl font-bold leading-none text-gold-light md:text-8xl">
-                {loading ? "—" : results?.score}
-              </div>
-              <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-white/60">
-                Authority Score
-              </div>
-              <div className="mt-3 font-serif text-xl font-semibold text-primary-pale">
-                {loading ? "Analyzing…" : "Grade: B+ (Strong)"}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-border bg-card p-7">
-              <h3 className="mb-4 font-serif text-xl font-semibold">Score Breakdown</h3>
-              <div className="flex flex-col gap-3.5">
-                {DIMS.map((d) => (
-                  <div key={d.name} className="flex items-center gap-3">
-                    <div className="w-8 text-center text-lg">{d.icon}</div>
-                    <div className="flex-1">
-                      <div className="mb-1 text-xs font-semibold text-ink-mid">{d.name}</div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-surface">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary to-primary-light transition-all duration-1000"
-                          style={{ width: loading ? "0%" : `${d.value}%` }}
-                        />
-                      </div>
-                    </div>
-                    <div className="w-9 text-right font-serif text-base font-bold text-primary">
-                      {loading ? "—" : d.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-border bg-card p-7">
-            <h3 className="mb-4 font-serif text-xl font-semibold">AI Analysis & Recommendations</h3>
-            {loading ? (
-              <p className="py-6 text-center text-ink-muted">
-                <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-surface border-t-primary" />{" "}
-                Generating insights…
-              </p>
-            ) : (
-              <div>
-                {INSIGHTS.map((it) => (
-                  <div key={it.label} className="flex gap-3 border-b border-border py-4 last:border-0">
-                    <div
-                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                        it.sev === "high"
-                          ? "bg-destructive"
-                          : it.sev === "med"
-                            ? "bg-gold"
-                            : "bg-primary-light"
-                      }`}
-                    />
-                    <div className="text-sm leading-relaxed text-ink-mid">
-                      <div className="mb-1 text-sm font-semibold text-ink">{it.label}</div>
-                      {it.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {!loading && (
-            <Button asChild size="lg" className="w-full">
-              <Link to="/profile">Claim This Profile & Start Improving →</Link>
-            </Button>
-          )}
         </div>
-      )}
+      </form>
+      <p className="mt-4 text-sm text-muted-foreground">Source: stored M2 profiles. No external website audit is performed; seeded records and verification labels lack independent supporting evidence.</p>
+      {loading && <p role="status" className="mt-8 text-muted-foreground">Retrieving recorded profiles…</p>}
+      {error && <p role="alert" className="mt-8 text-destructive">{error}</p>}
+      {results !== null && <section className="mt-10" aria-live="polite" aria-label="Lookup results">
+        <h2 className="font-serif text-2xl font-semibold">{results.length} {results.length === 1 ? "match" : "matches"} for “{searched}”</h2>
+        <p className="mt-2 text-xs text-muted-foreground">Retrieved {evidenceDate(retrievedAt)}. {limited ? "Search covers the first 200 alphabetical records, not the entire directory." : "Search covers the returned directory records."}</p>
+        {results.length === 0 && <p className="mt-6 text-muted-foreground">No recorded business matched this name or website. No score was generated.</p>}
+        <div className="mt-5 space-y-3">
+          {results.map((organization) => <article key={organization.id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-5">
+            <div className="min-w-0 flex-1 basis-40">
+              <Link to="/p/$slug" params={{ slug: organization.slug }} className="break-words font-semibold text-foreground hover:underline">{organization.name}</Link>
+              <p className="mt-1 text-sm text-muted-foreground">{organization.category} · {organization.city}</p>
+              <p className="mt-2 text-xs text-muted-foreground">Profile updated {evidenceDate(organization.updated_at)}</p>
+            </div>
+            <div className="text-right"><p className="font-serif text-3xl font-bold text-primary">{organization.trust_score}<span className="text-base text-muted-foreground">/100</span></p><p className="text-xs text-muted-foreground">Stored score</p></div>
+            <ScoreEvidenceButton organization={organization} retrievedAt={retrievedAt} />
+          </article>)}
+        </div>
+      </section>}
+      <div className="mt-10"><Button asChild variant="outline"><Link to="/rankings">Browse all recorded rankings</Link></Button></div>
     </div>
   );
 }

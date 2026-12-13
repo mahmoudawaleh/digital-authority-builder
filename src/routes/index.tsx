@@ -7,11 +7,11 @@ import { evidenceDate } from "@/lib/score-evidence";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "M2 — Get Verified, Get Ranked, Get Customers" },
+      { title: "M2 — Business Profiles, Stored Rankings & AI Studio" },
       {
         name: "description",
         content:
-          "The digital intelligence platform that transforms your business into a trusted, high-ranking authority across Google, AI search, and social media.",
+          "Business profiles, stored score evidence, and AI content drafts for businesses in Somaliland.",
       },
       { property: "og:title", content: "M2 — Digital Authority Engine" },
       { property: "og:type", content: "website" },
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Africa's first digital authority engine — get verified, get ranked, get customers.",
+          "Business profiles, recorded scores and content drafts on M2.",
       },
     ],
   }),
@@ -33,37 +33,37 @@ export const Route = createFileRoute("/")({
 const features = [
   {
     icon: "🧠",
-    title: "AI-Powered Score Engine",
-    desc: "6-dimensional scoring covering SEO, Trust, AI Visibility, Backlinks, Content & Engagement. Real analysis, not guesswork.",
+    title: "Profile Completeness",
+    desc: "See which of the 11 profile fields are present. Completeness estimates are not SEO, traffic or engagement measurements.",
   },
   {
     icon: "💰",
-    title: "Business Impact Analysis",
-    desc: "We don't just say \"you have errors.\" We quantify exactly how much revenue you're losing and how to recover it.",
+    title: "Score Evidence",
+    desc: "Inspect stored scores, supporting profile fields, update dates and gaps in the original methodology.",
   },
   {
     icon: "🏆",
-    title: "National Ranking System",
-    desc: "The first-ever digital ranking system for Somaliland businesses. Know your position, beat your competitors.",
+    title: "Stored Business Rankings",
+    desc: "Compare recorded scores by category and city. These are directory comparisons, not national market rankings.",
   },
   {
     icon: "🤖",
     title: "AI Content Studio",
-    desc: "Generate SEO-optimized business bios, blog posts, social content, and press releases using advanced AI in seconds.",
+    desc: "Draft business bios, blog posts, social content and press releases with AI. Review factual claims before publishing.",
   },
   {
     icon: "🔗",
-    title: "Authority Backlink Engine",
-    desc: "Automatic backlink generation through verified directories, citations, and business profiles. Real authority, not spam.",
+    title: "Shareable Profiles",
+    desc: "Share a public profile with bilingual bios, contact details and a QR code. Automatic backlink generation is not available.",
   },
   {
     icon: "📊",
-    title: "Competitor Intelligence",
-    desc: "See exactly why competitors outrank you and get a step-by-step playbook to overtake them.",
+    title: "Dated Content Projects",
+    desc: "Save Studio drafts with their dates and reopen them later. Current saved work is tied to this browser, not an account.",
   },
 ];
 
-const STATUS_LABEL: Record<string, string> = { official: "Official", verified: "Verified", pending: "Pending", none: "Unverified" };
+const STATUS_LABEL: Record<string, string> = { official: "Claim: official", verified: "Claim: verified", pending: "Pending", none: "Unverified" };
 
 function HomePage() {
   const { organizations, retrievedAt } = Route.useLoaderData();
@@ -83,25 +83,24 @@ function HomePage() {
         <div className="animate-fade-in-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary-pale px-3.5 py-1.5 text-xs font-semibold text-primary">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-primary" />
-            🌍 Africa's First Digital Authority Engine
+            M2 · Business profiles & content
           </span>
 
           <h1 className="mt-5 font-serif text-5xl font-bold leading-[1.05] text-ink md:text-6xl">
-            Get <em className="text-primary">Verified.</em>
+            M2 <em className="text-primary">Profiles.</em>
             <br />
-            Get <em className="text-primary">Ranked.</em>
+            Recorded <em className="text-primary">Scores.</em>
             <br />
-            Get <em className="italic text-gold">Customers.</em>
+            Content <em className="italic text-gold">Studio.</em>
           </h1>
 
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-muted">
-            The digital intelligence platform that transforms your business into a trusted,
-            high-ranking authority across Google, AI search, and social media.
+            Create a shareable business profile, inspect recorded scores and draft your next piece of content.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="lg" className="shadow-elegant">
-              <Link to="/check">Check Your Score Free →</Link>
+              <Link to="/check">Look Up a Stored Score →</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to="/rankings">View Rankings</Link>
@@ -116,7 +115,7 @@ function HomePage() {
               <span className="font-bold text-primary-light">✓</span> No Technical Skills Needed
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="font-bold text-primary-light">✓</span> Instant Score
+              <span className="font-bold text-primary-light">✓</span> Recorded Score Evidence
             </span>
           </div>
         </div>
@@ -129,11 +128,11 @@ function HomePage() {
             className="absolute bottom-5 -left-5 z-10 animate-float rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-gold shadow-soft"
             style={{ animationDelay: "2s" }}
           >
-            🏆 #1 Ranked — Banking
+            Example score · Not measured
           </div>
 
           <ScoreCard
-            business="Dahabshiil Bank"
+            business="Example Business"
             category="Banking"
             city="Hargeisa"
             initials="DH"
@@ -152,10 +151,10 @@ function HomePage() {
       <section className="bg-gradient-brand">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-12 text-center md:grid-cols-4 md:px-10">
           {[
-            { num: String(organizations.length), label: "Profiles on M2" },
+            { num: String(organizations.length), label: "Stored profiles" },
             { num: String(categories), label: "Categories" },
             { num: String(cities), label: "Cities" },
-            { num: String(verified), label: "Marked verified or official" },
+            { num: String(verified), label: "Stored status claims" },
           ].map((s) => (
             <div key={s.label}>
               <div className="font-serif text-4xl font-bold text-gold-light md:text-5xl">{s.num}</div>
@@ -163,7 +162,7 @@ function HomePage() {
             </div>
           ))}
         </div>
-        <p className="pb-6 text-center text-xs text-white/60">Counted from M2 records on {evidenceDate(retrievedAt)}. Verification labels are stored statuses, not independent audits.</p>
+        <p className="pb-6 text-center text-xs text-white/60">Counted from M2 records on {evidenceDate(retrievedAt)}. Seeded records, scores and status claims have not been independently verified.</p>
       </section>
 
       {/* FEATURES */}
@@ -174,8 +173,7 @@ function HomePage() {
             Built for the market <em className="text-primary">every global tool ignores</em>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
-            We combine digital intelligence, economic data, and AI to give businesses in East Africa
-            a system that actually works for them.
+            Bring business identity, recorded profile evidence and content drafts together in one workspace.
           </p>
         </div>
 
@@ -202,7 +200,7 @@ function HomePage() {
                 Current M2 rankings
               </SectionLabel>
               <h2 className="mt-3 font-serif text-4xl font-bold text-white">
-                Top Businesses in Somaliland
+                Highest Stored Scores
               </h2>
             </div>
             <Button asChild variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white">
@@ -210,7 +208,7 @@ function HomePage() {
             </Button>
           </div>
 
-          <p className="mb-5 text-sm text-primary-foreground">Source: stored M2 profile records, retrieved {evidenceDate(retrievedAt)}. Scores reflect profile completeness, not independent measurements. <Link to="/rankings" className="underline">Open stored rankings and evidence →</Link></p>
+          <p className="mb-5 text-sm text-primary-foreground">Source: stored M2 profile records, retrieved {evidenceDate(retrievedAt)}. Stored scores may differ from the current completeness formula; original seed methodology is undocumented. <Link to="/rankings" className="underline">Open stored rankings and evidence →</Link></p>
 
           <div className="hidden grid-cols-[60px_1fr_140px_100px_120px_120px] gap-4 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white/40 md:grid">
             <div>Rank</div>
@@ -261,15 +259,14 @@ function HomePage() {
         <div className="relative mx-auto max-w-3xl">
           <SectionLabel className="!text-gold-light">Start Today</SectionLabel>
           <h2 className="mt-3 font-serif text-5xl font-bold leading-tight text-white">
-            Your competitors are <em className="text-gold-light">already moving.</em>
+            Your business, <em className="text-gold-light">in one profile.</em>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/70">
-            Every day you're invisible online is a day your competitors capture your customers.
-            Join the businesses dominating Somaliland's digital landscape.
+            Create a public profile with your business details and bilingual bio. No improvement in search rankings or revenue is promised.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="bg-gold text-white hover:bg-gold/90">
-              <Link to="/check">Get Your Free Score →</Link>
+              <Link to="/check">Look Up a Recorded Score →</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
               <Link to="/profile">Create Free Profile</Link>

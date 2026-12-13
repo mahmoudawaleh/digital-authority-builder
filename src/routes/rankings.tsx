@@ -9,7 +9,7 @@ export const Route = createFileRoute("/rankings")({
   head: () => ({
     meta: [
       { title: "Rankings — Top Businesses in Somaliland | M2" },
-      { name: "description", content: "Live authority rankings of verified businesses, NGOs and institutions across Somaliland." },
+      { name: "description", content: "Compare stored M2 business scores by category and city, with source fields and evidence limitations." },
       { property: "og:title", content: "Live Business Rankings — M2" },
       { property: "og:description", content: "Stored authority scores with source records, freshness, and ranking evidence." },
       { property: "og:type", content: "website" },
@@ -70,13 +70,14 @@ function RankingsPage() {
         <p className="mt-3 max-w-2xl text-base text-ink-muted">
           Ranked by stored M2 scores, not measured SEO or engagement. Open each record’s evidence to see its fields and whether its score matches the current profile-completeness formula.
         </p>
+        <p className="mt-3 text-sm text-ink-muted">Seeded records contain unverified contact details and historical score/status claims. No independent verification process has been completed.</p>
         <p className="mt-3 text-xs text-ink-muted">Records retrieved: {evidenceDate(retrievedAt)} · Up to 200 records per selection. Ranks compare the returned category, city, and status selection; search narrows the view without changing ranks. Ties share a rank, even when sorted A–Z or lowest first.</p>
       </div>
 
       <div className="mb-7 flex flex-wrap gap-3">
         <input
           value={q} onChange={(e) => setQ(e.target.value)}
-          placeholder="Search business or category…"
+          placeholder="Search business or category…" aria-label="Search business or category"
           className="min-w-[220px] flex-1 rounded-xl border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-mid focus:ring-2 focus:ring-primary/15"
         />
         <FilterSelect value={cat} onChange={setCat} options={CATEGORIES} />
@@ -139,7 +140,7 @@ function RankingsPage() {
 
 function FilterSelect({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: string[] }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)}
+    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={options[0]}
       className="cursor-pointer rounded-xl border border-border bg-card px-4 py-2.5 pr-9 text-sm font-medium text-ink-mid outline-none transition-colors focus:border-primary-mid focus:ring-2 focus:ring-primary/15">
       {options.map((o) => <option key={o}>{o}</option>)}
     </select>
@@ -148,9 +149,9 @@ function FilterSelect({ value, onChange, options }: { value: string; onChange: (
 
 function StatusBadge({ status }: { status: OrgRow["verification_status"] }) {
   const map: Record<string, { cls: string; label: string }> = {
-    verified: { cls: "bg-primary-pale text-primary", label: "Verified" },
-    official: { cls: "bg-gold text-white", label: "Official" },
-    pending: { cls: "bg-gold-pale text-[oklch(0.45_0.1_80)]", label: "Pending" },
+    verified: { cls: "bg-primary-pale text-primary", label: "Claim: verified" },
+    official: { cls: "bg-gold text-primary-foreground", label: "Claim: official" },
+    pending: { cls: "bg-gold-pale text-ink-mid", label: "Pending" },
     none: { cls: "bg-surface text-ink-muted", label: "Unverified" },
   };
   const v = map[status] ?? map.none;
