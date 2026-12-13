@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -33,13 +33,14 @@ export type Database = {
           owner_client_id: string | null
           phone: string | null
           slug: string
-          socials: Json
+          socials: NonNullable<Json>
           trust_score: number
           updated_at: string
           verification_status: string
           website: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           bio_en?: string | null
@@ -58,7 +59,7 @@ export type Database = {
           owner_client_id?: string | null
           phone?: string | null
           slug: string
-          socials?: Json
+          socials?: NonNullable<Json>
           trust_score?: number
           updated_at?: string
           verification_status?: string
@@ -83,7 +84,7 @@ export type Database = {
           owner_client_id?: string | null
           phone?: string | null
           slug?: string
-          socials?: Json
+          socials?: NonNullable<Json>
           trust_score?: number
           updated_at?: string
           verification_status?: string
@@ -97,17 +98,18 @@ export type Database = {
           client_id: string
           created_at: string
           id: string
-          inputs: Json
+          inputs: NonNullable<Json>
           output: string
           title: string
           tool: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           output?: string
           title: string
           tool: string
@@ -117,7 +119,7 @@ export type Database = {
           client_id?: string
           created_at?: string
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           output?: string
           title?: string
           tool?: string
