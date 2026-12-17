@@ -10,7 +10,14 @@ export const PROFILE_FIELDS = [
 export function profileEvidence(o: Partial<OrgRow>) {
   const fields = PROFILE_FIELDS.map(([key, label]) => {
     const value = o[key];
-    return { key, label, value: typeof value === "string" ? value.trim() : "", present: typeof value === "string" && value.trim().length > 0 };
+    const publicValue = typeof value === "string" ? value.trim() : "";
+    const privatelyProvided = o.private_fields?.[key] === true;
+    return {
+      key,
+      label,
+      value: publicValue || (privatelyProvided ? "Provided (private)" : ""),
+      present: publicValue.length > 0 || privatelyProvided,
+    };
   });
   const filled = fields.filter((f) => f.present).length;
   const completeness = Math.round(filled / fields.length * 100);

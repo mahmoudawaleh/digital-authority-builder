@@ -129,7 +129,79 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      organization_public_profiles: {
+        Row: {
+          bio_en: string | null
+          bio_so: string | null
+          brand_color: string | null
+          category: string | null
+          city: string | null
+          completeness: number | null
+          country: string | null
+          created_at: string | null
+          featured: boolean | null
+          has_address: boolean | null
+          has_email: boolean | null
+          has_phone: boolean | null
+          has_whatsapp: boolean | null
+          id: string | null
+          logo_url: string | null
+          name: string | null
+          slug: string | null
+          trust_score: number | null
+          updated_at: string | null
+          verification_status: string | null
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bio_en?: string | null
+          bio_so?: string | null
+          brand_color?: string | null
+          category?: string | null
+          city?: string | null
+          completeness?: number | null
+          country?: string | null
+          created_at?: string | null
+          featured?: boolean | null
+          has_address?: never
+          has_email?: never
+          has_phone?: never
+          has_whatsapp?: never
+          id?: string | null
+          logo_url?: string | null
+          name?: string | null
+          slug?: string | null
+          trust_score?: number | null
+          updated_at?: string | null
+          verification_status?: string | null
+          website?: string | null
+        }
+        Update: {
+          bio_en?: string | null
+          bio_so?: string | null
+          brand_color?: string | null
+          category?: string | null
+          city?: string | null
+          completeness?: number | null
+          country?: string | null
+          created_at?: string | null
+          featured?: boolean | null
+          has_address?: never
+          has_email?: never
+          has_phone?: never
+          has_whatsapp?: never
+          id?: string | null
+          logo_url?: string | null
+          name?: string | null
+          slug?: string | null
+          trust_score?: number | null
+          updated_at?: string | null
+          verification_status?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

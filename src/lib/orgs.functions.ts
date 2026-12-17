@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { parsePublicOrganization, parsePublicOrganizations } from "@/lib/public-organization";
 
 export type OrgRow = {
   id: string;
@@ -23,6 +24,7 @@ export type OrgRow = {
   completeness: number;
   featured: boolean;
   owner_client_id: string | null;
+  private_fields?: Record<string, boolean | undefined>;
   created_at: string;
   updated_at: string;
 };
@@ -40,7 +42,7 @@ export const listOrganizations = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => ListInput.parse(d ?? {}))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let q = supabaseAdmin.from("organizations").select("*").limit(data.limit);
+    let q = supabaseAdmin.from("organization_public_profiles").select("*").limit(data.limit);
     if (data.category && data.category !== "All Categories") q = q.eq("category", data.category);
     if (data.city && data.city !== "All Cities") q = q.eq("city", data.city);
     if (data.status && data.status !== "All Status") q = q.eq("verification_status", data.status.toLowerCase());
@@ -50,7 +52,7 @@ export const listOrganizations = createServerFn({ method: "GET" })
     else q = q.order("trust_score", { ascending: false });
     const { data: rows, error } = await q;
     if (error) throw new Error(error.message);
-    return { organizations: (rows ?? []) as OrgRow[] };
+    return { organizations: parsePublicOrganizations(rows ?? []) };
   });
 
 export const getOrganizationBySlug = createServerFn({ method: "GET" })
@@ -58,9 +60,9 @@ export const getOrganizationBySlug = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
-      .from("organizations").select("*").eq("slug", data.slug).maybeSingle();
+      .from("organization_public_profiles").select("*").eq("slug", data.slug).maybeSingle();
     if (error) throw new Error(error.message);
-    return { organization: (row ?? null) as OrgRow | null };
+    return { organization: row ? parsePublicOrganization(row) : null };
   });
 
 export const getOrganizationsByOwner = createServerFn({ method: "GET" })

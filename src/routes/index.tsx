@@ -54,7 +54,7 @@ const features = [
   {
     icon: "🔗",
     title: "Shareable Profiles",
-    desc: "Share a public profile with bilingual bios, contact details and a QR code. Automatic backlink generation is not available.",
+    desc: "Share a public profile with bilingual bios, a website link and a QR code. Private contact details stay hidden; automatic backlink generation is not available.",
   },
   {
     icon: "📊",

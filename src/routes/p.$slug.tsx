@@ -134,7 +134,7 @@ function PublicProfile() {
         </div>
       </div>
 
-      <p className="mt-5 text-sm text-muted-foreground">This profile contains stored claims. Seeded contact details, scores and verification labels have no independent supporting review; confirm contact information before using it.</p>
+      <p className="mt-5 text-sm text-muted-foreground">This profile contains stored claims. Seeded details, scores and verification labels have no independent supporting review. Contact values stay private; score evidence records only whether those fields were provided.</p>
 
       <details className="mt-6 border-y border-border py-4" open>
         <summary className="cursor-pointer font-serif text-xl font-semibold">Authority score · Sources & evidence</summary>

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797471636318,
+      "tag": "0000_protect_organization_contact_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797471664843,
+      "tag": "0001_add_private_field_presence_to_public_profiles",
+      "breakpoints": true
+    }
+  ]
+}
